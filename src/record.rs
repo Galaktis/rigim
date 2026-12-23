@@ -50,6 +50,9 @@ const H264_PRESET: &str = "medium";
 /// share back (measured on Lapis and Tigris), for a file 1.1 to 2 times larger.
 const H264_PARAMS: &str = "aq-mode=3:aq-strength=1.6";
 const AAC_BITRATE: &str = "256k";
+/// How far apart (in seconds) `-shortest` lets the picture and the sound get. ffmpeg keeps the
+/// raw frames of that time in memory: its own default, 10 s, is over 7 GB in 4K at 60 fps.
+const SHORTEST_BUFFER_SECONDS: &str = "1";
 
 /// `--record`, `--fps`, `--size`, and the song (its audio goes into the video).
 #[derive(Clone, Debug)]
@@ -467,6 +470,7 @@ fn ffmpeg(record: &Record) -> Result<Option<Child>, String> {
     ]);
     command.arg("-i").arg(&record.audio);
     command.args(["-map", "0:v", "-map", "1:a", "-shortest"]);
+    command.args(["-shortest_buf_duration", SHORTEST_BUFFER_SECONDS]);
     if H264_CONTAINERS.contains(&extension.as_str()) {
         command.args(["-c:v", "libx264", "-preset", H264_PRESET, "-crf", H264_CRF]);
         command.args(["-x264-params", H264_PARAMS]);
