@@ -1,0 +1,16 @@
+# A visualization to start from: one full-screen shader, one value shaped from the sound.
+# Rigim reloads this folder as soon as a file in it is saved. The guide is the README of the
+# visualizations folder that came with Rigim.
+
+name = "{name}"
+description = "A ring in the shape of the sound"
+author = ""
+
+# 1 on each beat, falling back in a fifth of a second: `params.pulse` in the shader.
+[params.pulse]
+from = "beat"
+release = 0.2
+
+[[pass]]
+kind = "fullscreen"
+shader = "image.wgsl"

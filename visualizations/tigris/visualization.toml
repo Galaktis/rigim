@@ -1,0 +1,53 @@
+# Tigris (Idiglat to the Sumerians). The sound flows toward the horizon as a river of light: each moment's
+# spectrum is a ridge (bass in the middle, highs on the banks) carried away downstream, each
+# stretch in the color of the voice sounding there (kick ember, snare ivory, hats sky blue,
+# bass line violet, melody gold).
+
+name = "Tigris"
+description = "The river of sound flows to the horizon"
+author = "Galaktis"
+
+[camera]
+distance = 5.6
+height = 0.5
+spin = 0.0
+sway = 14.0
+sway_period = 50.0
+look_at = [0.0, 0.25, -2.5]
+fov = 55.0
+# Wider than high: on an upright picture the camera stands back to keep the sides.
+upright_distance = 1.35
+beat_push = 0.0
+
+# Height of the ridges: shaped so quiet parts still have relief.
+[params.relief]
+value = 3.0
+
+# The newest ridge flashes on beats.
+[params.pulse]
+from = "beat"
+release = 0.15
+
+# Sky glow at the horizon follows the bass.
+[params.glow]
+from = "bass"
+attack = 0.1
+release = 0.8
+
+# Ridges written per second: the river's speed.
+[clocks.row]
+rate = 30.0
+
+[[pass]]
+kind = "fullscreen"
+shader = "sky.wgsl"
+
+[[pass]]
+kind = "particles"
+simulate = "river.wgsl"
+draw = "ridges.wgsl"
+shape = "streak"
+segments = 2
+# One particle per grid point: 128 across, 192 downstream.
+count = { low = 24_576, high = 24_576, ultra = 24_576 }
+blend = "add"

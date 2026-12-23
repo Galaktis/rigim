@@ -1,0 +1,135 @@
+# Apsû: the sweet waters under the earth, before anything had a shape. Here they are a heavy
+# drop of liquid chrome, floating in the dark, that the song magnetises like a ferrofluid:
+#   spectrum   sharp spikes rise all over the skin, each one listening to its own band: the
+#              lows around the bottom, the highs on top (the body slowly tumbles, so spikes
+#              wander through the bands)
+#   kick       the whole drop draws in just before a kick it expects, then pulses, and a shock ripple runs over its surface from a new
+#              point on every kick; the ember light below it flares
+#   snare      every spike snaps out at once, and the ivory panel flashes
+#   hats       a fine shimmer trembles over the skin, and the sky-blue panel brightens
+#   bass line  two heavy lobes roll slowly round the waist and the skin undulates, violet
+#   melody     a lobe is pulled up out of the top, as high as the note, gold
+# The chrome only shows what it reflects: a dark studio whose light panels are the voices'
+# colors, brightening with each voice, so the metal carries the music's colors. In silence the
+# drop is smooth, breathing slowly under dim cool light.
+#
+# Raymarched inside a tight bounding sphere (background pixels cost nothing) into a
+# three-quarter resolution buffer, then shown full screen with a touch of sharpening so the
+# chrome's edges stay crisp.
+
+name = "Apsû"
+description = "A drop of liquid chrome that the song magnetises into spikes and ripples"
+author = "Galaktis"
+
+[camera]
+distance = 6.9
+height = 0.14
+spin = 1.1
+sway = 14.0
+sway_period = 45.0
+fov = 40.0
+beat_push = 0.0
+
+# The body's slow tumble, radians per second: a drift in silence, faster when loud.
+[params.turn]
+from = "level"
+attack = 0.4
+release = 1.5
+scale = 0.45
+offset = 0.1
+integrate = true
+
+# The bass lobes' roll round the waist, radians per second.
+[params.roll]
+from = "bass_line"
+attack = 0.1
+release = 0.8
+scale = 1.6
+offset = 0.05
+integrate = true
+
+[params.bass]
+from = "bass_line"
+attack = 0.06
+release = 0.6
+
+[params.melody]
+from = "melody"
+attack = 0.05
+release = 0.7
+
+# Where the melody lobe reaches: the note, gliding.
+[params.pitch]
+from = "melody_pitch"
+attack = 0.15
+release = 0.15
+
+# The kick's pulse: the drop swells at once and settles.
+[params.pulse]
+from = "kick_hit"
+attack = 0.005
+release = 0.22
+
+# The snare's snap: all spikes out at once, back in a fifth of a second.
+[params.snap]
+from = "snare_hit"
+attack = 0.005
+release = 0.18
+
+[params.hats]
+from = "hats"
+attack = 0.02
+release = 0.3
+
+# Each panel's light: quick to rise, a short glow after.
+[params.kick]
+from = "kick"
+attack = 0.01
+release = 0.35
+
+[params.snare]
+from = "snare"
+attack = 0.01
+release = 0.35
+
+[params.melody_light]
+from = "melody"
+attack = 0.03
+release = 0.5
+
+[params.bass_light]
+from = "bass_line"
+attack = 0.03
+release = 0.5
+
+# The studio's overall light.
+[params.glow]
+from = "level"
+attack = 0.3
+release = 1.5
+
+# Worked out before the march, once a frame: a texel per spike (25 on each of the lattice's 6
+# faces: where it stands, how tall), and one more for how far the drop goes and its tallest spike.
+[[buffer]]
+name = "extent"
+size = [26, 6]
+
+[[buffer]]
+name = "metal"
+scale = 0.75
+
+[[pass]]
+kind = "fullscreen"
+shader = "reach.wgsl"
+target = "extent"
+
+[[pass]]
+kind = "fullscreen"
+shader = "metal.wgsl"
+target = "metal"
+inputs = ["extent"]
+
+[[pass]]
+kind = "fullscreen"
+shader = "show.wgsl"
+inputs = ["metal"]

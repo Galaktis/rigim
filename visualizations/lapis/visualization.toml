@@ -1,0 +1,100 @@
+# Lapis: lapis lazuli, the deep-blue stone Mesopotamia carried from the mountains for its gods.
+# A geode: a cluster of faceted crystals grown from one burning heart, slowly turning in the
+# dark. Each voice grows its own shards: the bass line thick violet prisms at the base, the
+# melody gold spires crowning it (the spire nearest the melody's pitch stands tallest, and the
+# whole crown rises as it sings higher), the hats a halo of fine sky-blue needles, the snare
+# broad ivory plates on the flanks, the kick the ember core whose light shines through every
+# crystal. Shards grow with their voice and recede when it falls quiet; each hit jolts the
+# shard it strikes and cracks it: bright fracture lines spread over its facets and fade. The
+# crystals are traced exactly (each one a convex hexagonal prism with a pointed tip, so the
+# facets stay sharp): light glints on the facets, refracts through each crystal (thickness
+# deepens its color), shows what lies behind it bent and split into colors, and its edges
+# shine with rainbow fringes. In silence the shards sink back to stubs, dim and still
+# glinting, around a faintly breathing core.
+
+name = "Lapis"
+description = "A crystal geode whose shards grow, glint and crack with every voice"
+author = "Galaktis"
+
+[camera]
+distance = 6.0
+height = 0.18
+spin = 0.6
+sway = 14.0
+sway_period = 50.0
+look_at = [0.0, 0.3, 0.0]
+fov = 50.0
+beat_push = 0.0
+
+# How loud each voice is, with a short attack and release: shards grow and recede with them.
+[params.kick]
+from = "kick"
+attack = 0.01
+release = 0.3
+
+[params.snare]
+from = "snare"
+attack = 0.02
+release = 0.35
+
+[params.hats]
+from = "hats"
+attack = 0.01
+release = 0.2
+
+[params.bass]
+from = "bass_line"
+attack = 0.03
+release = 0.45
+
+[params.melody]
+from = "melody"
+attack = 0.03
+release = 0.45
+
+[params.pitch]
+from = "melody_pitch"
+attack = 0.08
+release = 0.08
+
+# The kick's flare in the core.
+[params.flare]
+from = "kick_hit"
+attack = 0.005
+release = 0.18
+
+# The cluster's own turn, in radians: faster when the music is loud, summed so it never jumps.
+[params.turn]
+from = "level"
+attack = 0.2
+release = 0.8
+scale = 0.45
+offset = 0.05
+integrate = true
+
+# The shard table: every shard worked out once per frame, a texel per field (SHARDS x ROWS in
+# common.wgsl), whatever the window, the tier and the drawing size.
+[[buffer]]
+name = "table"
+size = [23, 5]
+
+# The geode, traced at reduced resolution (bloom softens the rest), then shown full screen.
+[[buffer]]
+name = "geode"
+scale = 0.65
+
+[[pass]]
+kind = "fullscreen"
+shader = "table.wgsl"
+target = "table"
+
+[[pass]]
+kind = "fullscreen"
+shader = "geode.wgsl"
+target = "geode"
+inputs = ["table"]
+
+[[pass]]
+kind = "fullscreen"
+shader = "show.wgsl"
+inputs = ["geode"]

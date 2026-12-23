@@ -1,0 +1,110 @@
+# The lyre of Ur: a crystal that rings. Sand of light settles on the nodal surfaces of 3D
+# standing waves (Chladni figures in volume), and the music picks the waves. The melody's pitch
+# picks the mode of the inner crystal (gold: higher notes, finer figures), the bass line's
+# pitch the mode of the outer shell (violet: big, slow figures), and the skin around it shows
+# their sum, the chord, where the two figures meet (gold and violet where each one rules). When
+# the music moves to other notes, the figure melts into the next one and the sand flows to its
+# new nodes; each new note flares and shakes its figure. Each figure's hue wanders around its
+# voice's color with the pitch, the depth and a slow drift along the song. The kick blows the
+# whole structure apart (sand flies off the nodes, ember, and gathers back into the figure),
+# the structure breathes with loudness, the bass line turns the figures, a snare sends a bright
+# ivory ring through them, the hats make the sand tremble and sparkle sky blue. In silence the
+# crystal keeps a slow, dim figure that drifts between modes.
+
+name = "Lyre"
+description = "A crystal ringing in the modes of the music"
+author = "Galaktis"
+
+[camera]
+distance = 8.6
+height = 0.3
+spin = 0.5
+sway = 14.0
+sway_period = 45.0
+fov = 42.0
+beat_push = 0.0
+
+# Where the melody is, low to high: which mode the inner crystal rings in.
+[params.melody_mode]
+from = "melody_pitch"
+attack = 0.45
+release = 0.45
+
+# Where the bass line is: the outer shell's mode.
+[params.bass_mode]
+from = "bass_line_pitch"
+attack = 0.7
+release = 0.7
+
+# How loud each one is: how fast and bright its sand settles.
+[params.melody]
+from = "melody"
+attack = 0.03
+release = 0.35
+
+[params.bass]
+from = "bass_line"
+attack = 0.03
+release = 0.5
+
+# New notes flare their figure.
+[params.melody_note]
+from = "melody_hit"
+release = 0.15
+
+[params.bass_note]
+from = "bass_line_hit"
+release = 0.2
+
+# Fine shimmer of the sand.
+[params.shimmer]
+from = "hats"
+attack = 0.01
+release = 0.15
+
+# Quiet passages: the figures drift slowly between modes on their own.
+[params.calm]
+from = "silence"
+attack = 1.0
+release = 0.5
+
+# The whole structure breathes with loudness.
+[params.swell]
+from = "level"
+attack = 0.04
+release = 0.3
+
+# The bass line turns the figures (an angle: its speed summed over time).
+[params.spin]
+from = "bass_line"
+attack = 0.1
+release = 0.6
+scale = 0.6
+offset = 0.05
+integrate = true
+
+# The colors drift along the song, faster when it is loud.
+[params.hue_drift]
+from = "level"
+attack = 0.5
+release = 2.0
+scale = 0.25
+offset = 0.03
+integrate = true
+
+[params.glow]
+from = "level"
+attack = 0.2
+release = 1.5
+
+[[pass]]
+kind = "fullscreen"
+shader = "bronze.wgsl"
+
+[[pass]]
+kind = "particles"
+simulate = "sand.wgsl"
+draw = "grains.wgsl"
+shape = "streak"
+count = { low = 16_000, high = 48_000, ultra = 150_000 }
+blend = "add"

@@ -1,0 +1,73 @@
+[package]
+name = "rigim"
+version = "0.1.0"
+authors = ["Galaktis"]
+edition = "2024"
+description = "The voice of the storm: a real-time 3D music visualizer"
+license = "MIT"
+repository = "https://github.com/Galaktis/rigim"
+readme = "README.md"
+keywords = ["music", "visualizer", "audio", "bevy", "shaders"]
+categories = ["visualization", "multimedia::audio", "graphics"]
+
+[dependencies]
+# Only what Rigim uses. No `bevy_audio`: capture and playback go through cpal.
+bevy = { version = "0.20", default-features = false, features = [
+    # App and platform.
+    "default_app", "std", "multi_threaded", "bevy_winit", "bevy_window", "x11", "wayland",
+    # The camera, bloom and tonemapping (its lookup tables are zstd-compressed). No
+    # `bevy_pbr`: Rigim draws no mesh and no light, and its per-frame systems cost half a
+    # millisecond and 140 MB.
+    "bevy_render", "bevy_core_pipeline", "bevy_post_process",
+    "tonemapping_luts", "zstd_rust", "hdr",
+    "bevy_camera", "bevy_color", "bevy_image", "bevy_shader",
+    # The overlays (F3, H, names); system fonts for names the built-in font lacks (Apsû).
+    "bevy_ui", "bevy_ui_render", "bevy_text", "default_font", "system_font_discovery",
+    "png",
+] }
+realfft = "3"
+# Uniform and storage buffer contents, written as plain bytes.
+bytemuck = { version = "1", features = ["derive"] }
+# visualization.toml files.
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+# Capture and playback. On Linux, the native PipeWire and PulseAudio backends capture a sink's
+# monitor (what is playing); plain ALSA would silently capture the microphone instead.
+cpal = "0.18"
+# Lock-free single-producer single-consumer ring: the only thing the audio callback touches.
+rtrb = "0.3"
+# `--file` decoding: only the formats we accept.
+symphonia = { version = "0.5", default-features = false, features = ["mp3", "flac", "ogg", "vorbis", "wav", "pcm"] }
+
+# The version Bevy uses, for the window icon (Bevy doesn't re-export it). `wayland-dlopen`
+# loads libwayland at runtime, as X11 already is: without it the Linux binary doesn't even
+# start where libwayland isn't installed (X11-only systems).
+winit = { version = "0.30", default-features = false, features = ["wayland-dlopen"] }
+
+[target.'cfg(windows)'.build-dependencies]
+# The executable's icon.
+winresource = "0.1"
+
+[dev-dependencies]
+# The tests compile every shipped shader with the compiler wgpu uses (the same version: it is
+# already in the tree), so a WGSL mistake fails a test instead of showing on screen.
+naga = { version = "30", features = ["wgsl-in"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+cpal = { version = "0.18", features = ["pipewire", "pulseaudio"] }
+
+# A game engine needs optimized code to run smoothly, even in dev builds: dependencies fully
+# optimized, our own code a little (it keeps compiling fast).
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# The binaries we ship (`cargo build --profile dist`): slower to build, smaller and a little faster.
+# Day-to-day work stays on `release`.
+[profile.dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+strip = true

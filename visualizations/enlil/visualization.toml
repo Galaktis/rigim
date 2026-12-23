@@ -1,0 +1,84 @@
+# Enlil, lord of the wind and of breath. A living sculpture: a suspended drop made of a fine
+# dust under a skin of glass shards, each with its own home on the shape, breathing with the
+# music. Every voice does its own thing to it, in its own color:
+# - kick (ember): bursts it, whole fragments fly out tumbling and spring straight back;
+# - snare (ivory): a ridge of light runs from the crown to the base, swelling the shards;
+# - hats (sky blue): the surface shivers like sand on a speaker cone, shards spin and flicker;
+# - bass line (violet): twists the drop one way then the other, three lobes roll round its waist;
+# - melody (gold): sculpts it, a high note stretching it upward, a low note flattening it.
+# The veins of light on its skin take the colors of the voices at their height, the skin's own
+# hue drifts slowly, and the drop turns faster as the music gets louder. In silence it only
+# breathes, slow and dim.
+
+name = "Enlil"
+description = "The breath: a sculpture of dust and glass that every voice bursts, twists or stretches"
+author = "Galaktis"
+
+[camera]
+distance = 7.0
+height = 0.2
+spin = 1.0
+sway = 12.0
+sway_period = 36.0
+fov = 42.0
+look_at = [0.0, 0.1, 0.0]
+beat_push = 0.0
+
+# The breath itself: the drop swells a little with loudness.
+[params.breath]
+from = "level"
+attack = 0.15
+release = 0.9
+
+# How much the bass line twists the drop.
+[params.twist]
+from = "bass_line"
+attack = 0.25
+release = 1.5
+
+# How strongly the melody sculpts it, and where its note is (low flattens, high stretches).
+[params.sing]
+from = "melody"
+attack = 0.08
+release = 0.7
+
+# The mids make the surface undulate more.
+[params.stir]
+from = "mid"
+attack = 0.1
+release = 0.6
+
+# The sculpture's own turn (radians), faster when it's loud.
+[params.turn]
+from = "level"
+scale = 0.6
+offset = 0.08
+integrate = true
+
+[params.pitch]
+from = "melody_pitch"
+attack = 0.12
+release = 0.6
+
+[[pass]]
+kind = "fullscreen"
+shader = "sky.wgsl"
+
+# The dust.
+[[pass]]
+kind = "particles"
+simulate = "breath.wgsl"
+draw = "skin.wgsl"
+shape = "streak"
+count = { low = 40_000, high = 100_000, ultra = 300_000 }
+blend = "add"
+
+# The shards: three edges each.
+[[pass]]
+kind = "particles"
+simulate = "shards.wgsl"
+draw = "facets.wgsl"
+shape = "streak"
+segments = 3
+count = { low = 2_000, high = 3_000, ultra = 6_000 }
+blend = "add"

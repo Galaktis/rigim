@@ -1,0 +1,23 @@
+<!-- Rigim: five cuneiform wedges, tall as a spectrum, in the colors of the five voices -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <g fill="#8a55ff"><!-- bass line -->
+    <polygon points="0.95,8.00 3.45,8.00 2.20,10.40"/>
+    <polygon points="1.78,9.20 2.62,9.20 2.20,15.00"/>
+  </g>
+  <g fill="#ff5a1f"><!-- kick -->
+    <polygon points="3.85,3.50 6.35,3.50 5.10,5.90"/>
+    <polygon points="4.68,4.70 5.52,4.70 5.10,15.00"/>
+  </g>
+  <g fill="#ffb02e"><!-- melody -->
+    <polygon points="6.75,1.00 9.25,1.00 8.00,3.40"/>
+    <polygon points="7.58,2.20 8.42,2.20 8.00,15.00"/>
+  </g>
+  <g fill="#f3c890"><!-- snare -->
+    <polygon points="9.65,5.50 12.15,5.50 10.90,7.90"/>
+    <polygon points="10.48,6.70 11.32,6.70 10.90,15.00"/>
+  </g>
+  <g fill="#45c8ff"><!-- hats -->
+    <polygon points="12.55,9.50 15.05,9.50 13.80,11.90"/>
+    <polygon points="13.38,10.70 14.22,10.70 13.80,15.00"/>
+  </g>
+</svg>

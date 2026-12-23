@@ -1,0 +1,60 @@
+# Ishtar, the morning star. Each voice of the song (kick, snare, hats, bass line, melody)
+# draws its own thread of stars round the center, as high as where it sounds in the spectrum
+# (kick at the bottom, hats at the top, the melody climbing and falling between), farther out
+# and bigger the louder it is, flaring on each hit or new note. On the beats, rungs tie the
+# threads together. Everything fades within two seconds, so what glows is what plays now, and
+# a thread appears when its instrument comes in.
+
+name = "Ishtar"
+description = "Every voice of the song, a thread of stars"
+author = "Galaktis"
+credit = "After Lucio Arese's Visual Birds"
+
+[camera]
+distance = 8.5
+height = 0.35
+spin = 0.6
+sway = 10.0
+sway_period = 30.0
+fov = 45.0
+# Wider than high: on an upright picture the camera stands back to keep the sides.
+upright_distance = 1.45
+beat_push = 0.0
+
+[params.glow]
+from = "level"
+attack = 0.2
+release = 2.0
+
+# The whole constellation turns, faster as the song gets louder (summed: it never jumps).
+[params.swirl]
+from = "level"
+attack = 0.1
+release = 0.8
+scale = 1.4
+offset = 0.12
+integrate = true
+
+# How far the threads swing out into the volume: breathes with loudness.
+[params.breath]
+from = "level"
+attack = 0.05
+release = 0.5
+
+# Moments dropped per second, by each voice.
+[clocks.moment]
+rate = 20.0
+
+[[pass]]
+kind = "fullscreen"
+shader = "lapis.wgsl"
+
+[[pass]]
+kind = "particles"
+simulate = "moments.wgsl"
+draw = "threads.wgsl"
+shape = "streak"
+segments = 3
+# Five voices, 20 moments a second each: 6, 12 and 20 seconds of them.
+count = { low = 600, high = 1_200, ultra = 2_000 }
+blend = "add"

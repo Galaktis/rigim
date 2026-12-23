@@ -1,0 +1,75 @@
+# Gilgamesh: the epic carved in clay, the song's memory. The whole song becomes one object,
+# built before your eyes: a wall of glass coiling outward, one turn after another, like the
+# lines of a tablet. The present is a glowing slice at its outer end: the spectrum turned
+# round a spine of light like clay on a wheel, each voice a star at its height. Behind it,
+# the past stays, frozen:
+#   bass line  a violet ribbon, low on the wall, as high as its note, as thick as it is loud
+#   melody     a golden ribbon above it, climbing and falling with the tune
+#   kick       ember wedges carved near the foot of the wall, one per kick
+#   snare      ivory wedges high on the wall
+#   hats       small sky-blue wedges along its crest
+# Strong new notes leave a rib across their ribbon; whatever is being carved swells, then
+# settles, and each hit sends a ripple round the spine. Nothing fades: minutes of song stay,
+# so the coil becomes the song's portrait. The view swings along the present (faster when
+# loud), rises now and then over the whole sculpture, then looks back at the loudest stretch
+# of the past, always keeping the present on screen.
+
+name = "Gilgamesh"
+description = "The song carved as it plays: a sculpture of solid time"
+author = "Galaktis"
+
+[camera]
+distance = 5.2
+height = 0.18
+spin = 0.0
+sway = 6.0
+sway_period = 31.0
+fov = 50.0
+# Wider than high: on an upright picture the camera stands back to keep the sides.
+upright_distance = 1.5
+beat_push = 0.0
+look_at = [0.0, 0.0, 0.0]
+
+# How loud the song has been lately: the view goes back to the loudest stretch.
+[params.energy]
+from = "level"
+attack = 1.5
+release = 3.0
+
+# The present slice flares on beats.
+[params.pulse]
+from = "beat"
+release = 0.15
+
+# The view's swing along the wall: a journey that speeds up when the music is loud.
+[params.drift]
+from = "level"
+attack = 0.3
+release = 1.0
+scale = 0.35
+offset = 0.04
+integrate = true
+
+# A small nod of the view on kicks (a tilt, never a zoom).
+[params.jolt]
+from = "kick_hit"
+release = 0.2
+
+# Moments carved per second, by each voice.
+[clocks.moment]
+rate = 8.0
+
+[[pass]]
+kind = "fullscreen"
+shader = "clay.wgsl"
+
+[[pass]]
+kind = "particles"
+simulate = "tablet.wgsl"
+draw = "carve.wgsl"
+shape = "streak"
+segments = 8
+# Five voices, eight moments a second (4, 6.4 and 12.8 minutes of them), plus 64 points of
+# the present blade, five stars and the director that moves the view.
+count = { low = 9_670, high = 15_430, ultra = 30_790 }
+blend = "add"

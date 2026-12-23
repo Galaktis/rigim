@@ -1,0 +1,71 @@
+# Namtar, the messenger: the sound wave itself, as it arrives. Thirty times a second the
+# waveform of that instant is bent into a ring (mirrored, so it closes on itself) and sent
+# down a tunnel; we stand at its mouth and look along it, so the last three seconds of the
+# wave hang in the air as a tube of rings. A loud wave is a wide, ragged ring; a quiet one a
+# small smooth circle. Each ring keeps the color of the voices that sounded when it left
+# (kick ember, snare ivory, hats sky blue, bass line violet, melody gold); the nearest ring
+# is the wave now, and it flares on the kick. Faint threads join the rings into a mesh.
+
+name = "Namtar"
+description = "The sound wave itself, ring after ring"
+author = "Galaktis"
+
+# At the tunnel's mouth, looking down it; the view sways a little from side to side.
+[camera]
+distance = 9.0
+height = 0.04
+spin = 0.0
+sway = 6.0
+sway_period = 23.0
+look_at = [0.0, 0.0, -6.5]
+fov = 62.0
+beat_push = 0.0
+
+# The tunnel widens while the song is loud.
+[params.swell]
+from = "level"
+attack = 0.08
+release = 0.6
+
+# The mouth ring flares on the kick.
+[params.kick]
+from = "kick_hit"
+release = 0.12
+
+# The whole tube turns slowly, faster with the bass line (summed: it never jumps).
+[params.turn]
+from = "bass_line"
+attack = 0.2
+release = 1.0
+scale = 0.5
+offset = 0.06
+integrate = true
+
+# A wave of light runs down the tunnel on each beat.
+[params.pulse]
+from = "beat"
+release = 0.18
+
+# The light far down the tunnel breathes with the song.
+[params.glow]
+from = "level"
+attack = 0.3
+release = 1.5
+
+# Rings sent per second.
+[clocks.ring]
+rate = 30.0
+
+[[pass]]
+kind = "fullscreen"
+shader = "depth.wgsl"
+
+[[pass]]
+kind = "particles"
+simulate = "rings.wgsl"
+draw = "trace.wgsl"
+shape = "streak"
+segments = 2
+# One particle per point: 160 round each ring, 96 rings (see common.wgsl).
+count = { low = 15_360, high = 15_360, ultra = 15_360 }
+blend = "add"

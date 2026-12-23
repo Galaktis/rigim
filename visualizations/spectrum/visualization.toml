@@ -1,0 +1,76 @@
+# Spectrum: the reference one, a square field of solid bars with bright outlines. Left to right,
+# the frequencies (bass to treble); front to back, the last seconds. Each bar takes the color
+# of the voice sounding at its frequency (kick ember, snare ivory, hats sky blue, bass line
+# violet, melody gold), so every kind of sound has its own color and its own place. Nothing is
+# smoothed: the front row is what Rigim hears now.
+
+name = "Spectrum"
+description = "Every frequency, every voice, the last seconds"
+author = "Galaktis"
+
+[camera]
+distance = 6.4
+height = 0.6
+spin = 0.4
+sway = 20.0
+sway_period = 40.0
+# On the floor: the field sits in the middle of the picture, with room above the tall bars.
+look_at = [0.0, 0.0, -0.4]
+fov = 45.0
+beat_push = 0.0
+# With the bars: a small push in on each bar's first beat (when one stands out), and a new
+# angle every four bars, reached slowly.
+bar_push = 0.03
+phrase_drift = 12.0
+
+# The song's shape: the field brightens while the music builds up, and flares on a drop.
+[params.rise]
+from = "buildup"
+attack = 0.5
+release = 1.0
+
+[params.drop]
+from = "drop"
+
+# A small lift on each chord change.
+[params.chord]
+from = "chord"
+
+# Bar height for a full band.
+[params.relief]
+value = 2.4
+
+# The front row flares on beats.
+[params.pulse]
+from = "beat"
+release = 0.12
+
+# Rows of bars written per second.
+[clocks.row]
+rate = 12.0
+
+[[pass]]
+kind = "fullscreen"
+shader = "night.wgsl"
+
+# The bars' bodies: dark glass, hiding the bars behind. (The same simulation as the outlines
+# below: both passes hold the same field.)
+[[pass]]
+kind = "particles"
+simulate = "field.wgsl"
+draw = "body.wgsl"
+shape = "box"
+blend = "replace"
+count = { low = 768, high = 768, ultra = 768 }
+
+[[pass]]
+kind = "particles"
+simulate = "field.wgsl"
+draw = "bars.wgsl"
+shape = "streak"
+depth = true
+# Four vertical edges and the four edges of the top: a box in outline.
+segments = 8
+# One particle per bar: 32 frequencies, 24 rows of time (see common.wgsl).
+count = { low = 768, high = 768, ultra = 768 }
+blend = "add"

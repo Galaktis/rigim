@@ -1,0 +1,28 @@
+# Every push and pull request: formatting, the tests (they also compile every shipped shader,
+# without a GPU) and clippy (warning-free), on Linux, the cheapest runner.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # 24.04: cpal's PipeWire backend needs PipeWire 0.3.53 or later (22.04 has 0.3.48).
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      # winit's X11 and Wayland backends, and cpal's ALSA, PipeWire (its bindings are made
+      # with clang) and PulseAudio backends; fontconfig finds the system's fonts.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libx11-dev libxkbcommon-dev libwayland-dev libasound2-dev libpipewire-0.3-dev libpulse-dev libfontconfig-dev libclang-dev
+      - run: cargo fmt --check
+      - run: cargo test --release
+      - run: cargo clippy --release --all-targets -- -D warnings
