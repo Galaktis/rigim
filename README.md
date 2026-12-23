@@ -5,6 +5,8 @@ computer plays (or a microphone, or a file), analyses it (spectrum, loudness, at
 and beat phase) and turns it into visuals on the GPU. Visualizations are folders of plain text
 files anyone can write, reloaded as soon as they are saved.
 
+![Apsû, a drop of chrome ferrofluid raised into spikes by the music](docs/images/hero.jpg)
+
 The name is Akkadian: *rigim Adad*, "the voice of Adad", the storm god's thunder.
 
 ## Use
@@ -39,6 +41,11 @@ needs 14.6 or later (older versions: a virtual device such as BlackHole, with `-
 
 Nine come with Rigim, each voice of the song (kick, snare, hats, bass line, melody) in its
 own color in all of them:
+
+| ![Apsû](docs/images/apsu.jpg)<br>**Apsû** | ![Enlil](docs/images/enlil.jpg)<br>**Enlil** | ![Gilgamesh](docs/images/gilgamesh.jpg)<br>**Gilgamesh** |
+|:---:|:---:|:---:|
+| ![Ishtar](docs/images/ishtar.jpg)<br>**Ishtar** | ![Lapis](docs/images/lapis.jpg)<br>**Lapis** | ![Lyre](docs/images/lyre.jpg)<br>**Lyre** |
+| ![Namtar](docs/images/namtar.jpg)<br>**Namtar** | ![Spectrum](docs/images/spectrum.jpg)<br>**Spectrum** | ![Tigris](docs/images/tigris.jpg)<br>**Tigris** |
 
 - **Apsû**: a drop of chrome ferrofluid: the spectrum raises its spikes, the kick swells it, the
   bass rolls it, and it mirrors a studio lit in the colors of the voices.
