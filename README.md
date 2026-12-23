@@ -1,4 +1,6 @@
-# Rigim
+<p align="center"><img src="assets/icon.svg" width="128" alt="Rigim's icon: five cuneiform wedges, tall as a spectrum, in the colors of the voices"></p>
+
+<h1 align="center">Rigim</h1>
 
 *The voice of the storm*: a real-time 3D music visualizer. Rigim listens to whatever your
 computer plays (or a microphone, or a file), analyses it (spectrum, loudness, attacks, tempo
