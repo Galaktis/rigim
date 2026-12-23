@@ -5,9 +5,17 @@ computer plays (or a microphone, or a file), analyses it (spectrum, loudness, at
 and beat phase) and turns it into visuals on the GPU. Visualizations are folders of plain text
 files anyone can write, reloaded as soon as they are saved.
 
-![Apsû, a drop of chrome ferrofluid raised into spikes by the music](docs/images/hero.jpg)
+[![Apsû, a drop of chrome ferrofluid raised into spikes by the music](docs/images/hero.jpg)](https://www.youtube.com/watch?v=NOonrfsHSoA)
+
+▶ Watch the nine visualizations, recorded with Rigim itself: **[Rigim on YouTube](https://www.youtube.com/watch?v=NOonrfsHSoA)** (2 min, 4K).
 
 The name is Akkadian: *rigim Adad*, "the voice of Adad", the storm god's thunder.
+
+## Download
+
+Take the archive for Windows, Linux or macOS from the [releases](https://github.com/Galaktis/rigim/releases),
+extract it, play some music and run `rigim`. Keep the `visualizations` folder next to the program.
+The programs are not signed: Windows and macOS may warn you the first time you run them.
 
 ## Use
 
